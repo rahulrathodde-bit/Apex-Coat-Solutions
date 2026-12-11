@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "@fontsource-variable/jost";
+@import "@fontsource-variable/jost/wght-italic.css";
+@import "@fontsource-variable/montserrat";
+
+/* Colour theme taken from the Apex Coat Solutions logo (slate, steel blue, pale blue-grey).
+   Token names are kept from the first theme: "navy" = dark slate, "royal" = deep slate,
+   "gold" = light steel blue (for dark backgrounds), "gold-dark" = deep steel blue (for light backgrounds). */
+@theme {
+  --color-navy: #233540;
+  --color-navy-deep: #1a2830;
+  --color-royal: #2c4250;
+  --color-royal-bright: #46677a;
+  --color-gold: #7ea6bc;
+  --color-gold-light: #b6d0de;
+  --color-gold-dark: #3f6a80;
+  --color-mist: #dde8ef;
+  --color-ink: #1e2d37;
+  --color-cream: #eef3f7;
+
+  --font-sans: "Jost Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Accent text adapts to the background: deep steel on light sections, light steel on dark ones */
+:root {
+  --accent-text: var(--color-gold-dark);
+  --metal: linear-gradient(100deg, #345a6e 0%, #5f8da5 55%, #3f6a80 100%);
+}
+.bg-navy, .bg-royal, .bg-navy-deep, .on-dark {
+  --accent-text: var(--color-gold);
+  --metal: linear-gradient(100deg, #8fb3c7 0%, #cfe1ea 45%, #8fb3c7 100%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1 em, h2 em, h3 em { font-style: normal; }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+@utility eyebrow {
+  @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em];
+  color: var(--accent-text);
+  &::before { content: ""; @apply h-px w-8 bg-current; }
+}
+@utility heading { @apply font-serif font-medium leading-[1.15] tracking-[-0.01em]; }
+@utility text-gold-metal {
+  background: var(--metal);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[13px] font-medium uppercase tracking-[0.14em] transition duration-300 disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-gold { @apply btn bg-gold-dark text-white shadow-[0_10px_30px_-10px_rgba(63,106,128,0.6)] hover:-translate-y-0.5 hover:bg-royal-bright; }
+@utility btn-outline-light { @apply btn border border-white/40 text-white hover:border-gold hover:text-gold; }
+@utility btn-navy { @apply btn bg-navy text-white hover:-translate-y-0.5 hover:bg-royal; }
+@utility btn-outline-navy { @apply btn border border-navy/20 text-navy hover:border-gold-dark hover:text-gold-dark; }
+@utility field {
+  @apply w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-[15px] text-ink transition placeholder:text-ink/40 focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/15;
+}
+@utility label { @apply mb-1.5 block text-sm font-medium text-navy; }
+@utility badge-illustrative {
+  @apply pointer-events-none absolute left-3 top-3 z-10 rounded-full bg-navy/75 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-white/90 backdrop-blur-sm;
+}
+
+/* Scroll reveal: only hides content when JS is running, so the page is fully readable without it */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; }
+}
+
+@keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+.animate-hero-zoom { animation: hero-zoom 8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.animate-fade-up { animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes wa-pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); } 70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+.animate-wa-pulse { animation: wa-pulse 2.4s infinite; }
+
+/* Softens the edges of the logo artwork's dark backdrop so it sits seamlessly on navy */
+.logo-fade {
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 62%, transparent 100%);
+}
