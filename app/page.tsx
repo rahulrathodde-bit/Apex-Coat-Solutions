@@ -9,6 +9,7 @@ import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
+import EnquiryPopup from "@/components/EnquiryPopup";
 
 export default function HomePage() {
   return (
@@ -26,6 +27,7 @@ export default function HomePage() {
       </main>
       <Footer />
       <FloatingActions />
+      <EnquiryPopup />
     </>
   );
 }
